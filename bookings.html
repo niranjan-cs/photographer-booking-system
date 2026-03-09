@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>All Bookings</title>
+</head>
+
+<body>
+
+<h2>All Photographer Bookings</h2>
+
+<button onclick="loadBookings()">Load Bookings</button>
+
+<ul id="bookingList"></ul>
+
+<script>
+
+function loadBookings(){
+
+fetch("http://127.0.0.1:5000/bookings")
+
+.then(res => res.json())
+
+.then(data => {
+
+let list = document.getElementById("bookingList");
+
+list.innerHTML = "";
+
+data.forEach(function(booking){
+
+let item = document.createElement("li");
+
+item.innerText = booking.name + " booked " + booking.photographer + " on " + booking.date + " at " + booking.location;
+
+list.appendChild(item);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

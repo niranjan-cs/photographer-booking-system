@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Photographer Booking</title>
+</head>
+
+<body>
+
+<h2>Book Photographer</h2>
+
+<form id="bookingForm">
+
+<input type="text" id="name" placeholder="Your Name"><br><br>
+
+<input type="text" id="photographer" placeholder="Photographer Name"><br><br>
+
+<input type="date" id="date"><br><br>
+
+<input type="text" id="location" placeholder="Event Location"><br><br>
+
+<button type="submit">Book Now</button>
+
+</form>
+
+<script>
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+fetch("http://127.0.0.1:5000/book", {
+
+method: "POST",
+
+headers: {
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify({
+
+name: document.getElementById("name").value,
+photographer: document.getElementById("photographer").value,
+date: document.getElementById("date").value,
+location: document.getElementById("location").value
+
+})
+
+})
+
+.then(res => res.json())
+.then(data => alert(data.message));
+
+});
+
+</script>
+
+</body>
+
+</html>
